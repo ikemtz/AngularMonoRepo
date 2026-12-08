@@ -75,9 +75,10 @@ export class OidcFacade {
     this.store?.dispatch(oidcActions.onUserUnloaded());
   }
 
-  public accessTokenExpired(): void {
-    if (this.store) {
-      this.store.dispatch(oidcActions.onAccessTokenExpired());
+  public accessTokenExpired(store: Store): void {
+    store ??= this.store;
+    if (store) {
+      store.dispatch(oidcActions.onAccessTokenExpired());
     } else {
       sessionStorage.clear();
       localStorage.clear();
@@ -85,11 +86,12 @@ export class OidcFacade {
     }
   }
 
-  public accessTokenExpiring(): void {
-    if (this.store) {
-      this.store.dispatch(oidcActions.onAccessTokenExpiring());
+  public accessTokenExpiring(store: Store): void {
+    store ??= this.store;
+    if (store) {
+      store.dispatch(oidcActions.onAccessTokenExpiring());
     } else {
-      this.accessTokenExpired();
+      this.accessTokenExpired(store);
     }
   }
 
@@ -177,8 +179,12 @@ export class OidcFacade {
 
   private registerDefaultEvents(): void {
     // add simple loggers
-    this.registerEvent(OidcEvent.AccessTokenExpired, this.accessTokenExpired);
-    this.registerEvent(OidcEvent.AccessTokenExpiring, this.accessTokenExpiring);
+    this.registerEvent(OidcEvent.AccessTokenExpired, () =>
+      this.accessTokenExpired(this.store),
+    );
+    this.registerEvent(OidcEvent.AccessTokenExpiring, () =>
+      this.accessTokenExpiring(this.store),
+    );
     this.registerEvent(OidcEvent.SilentRenewError, this.addSilentRenewError);
 
     this.registerEvent(OidcEvent.UserLoaded, this.addUserLoaded);
