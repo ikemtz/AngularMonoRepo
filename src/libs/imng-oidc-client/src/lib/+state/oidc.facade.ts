@@ -71,8 +71,9 @@ export class OidcFacade {
   );
 
   // default bindings to events
-  public addUserUnLoaded(): void {
-    this.store?.dispatch(oidcActions.onUserUnloaded());
+  public addUserUnLoaded(store: Store): void {
+    store ??= this.store;
+    store.dispatch(oidcActions.onUserUnloaded());
   }
 
   public accessTokenExpired(store: Store): void {
@@ -95,25 +96,31 @@ export class OidcFacade {
     }
   }
 
-  public addSilentRenewError(...ev: unknown[]): void {
-    this.store.dispatch(oidcActions.onSilentRenewError(ev[0] as Error));
+  public addSilentRenewError(store: Store, ...ev: unknown[]): void {
+    store ??= this.store;
+    store.dispatch(oidcActions.onSilentRenewError(ev[0] as Error));
   }
 
-  public addUserLoaded(...ev: unknown[]): void {
-    this.store.dispatch(oidcActions.onUserLoaded(ev[0] as IOidcUser));
+  public addUserLoaded(store: Store, ...ev: unknown[]): void {
+    store ??= this.store;
+    store.dispatch(oidcActions.onUserLoaded(ev[0] as IOidcUser));
   }
 
-  public addUserSignedOut(): void {
+  public addUserSignedOut(store: Store): void {
+    store ??= this.store;
+
     this.oidcService?.removeOidcUser();
-    this.store?.dispatch(oidcActions.onUserSignedOut());
+    store.dispatch(oidcActions.onUserSignedOut());
   }
 
-  public addUserSessionChanged(): void {
-    this.store.dispatch(oidcActions.onSessionChanged());
+  public addUserSessionChanged(store: Store): void {
+    store ??= this.store;
+    store.dispatch(oidcActions.onSessionChanged());
   }
 
-  public clearErrors(): void {
-    this.store.dispatch(oidcActions.clearErrors());
+  public clearErrors(store: Store): void {
+    store ??= this.store;
+    store.dispatch(oidcActions.clearErrors());
   }
 
   // OIDC Methods
@@ -178,21 +185,27 @@ export class OidcFacade {
   }
 
   private registerDefaultEvents(): void {
-    // add simple loggers
     this.registerEvent(OidcEvent.AccessTokenExpired, () =>
       this.accessTokenExpired(this.store),
     );
     this.registerEvent(OidcEvent.AccessTokenExpiring, () =>
       this.accessTokenExpiring(this.store),
     );
-    this.registerEvent(OidcEvent.SilentRenewError, this.addSilentRenewError);
+    this.registerEvent(OidcEvent.SilentRenewError, (...ev: unknown[]) =>
+      this.addSilentRenewError(this.store, ...ev),
+    );
 
-    this.registerEvent(OidcEvent.UserLoaded, this.addUserLoaded);
-    this.registerEvent(OidcEvent.UserUnloaded, this.addUserUnLoaded);
-    this.registerEvent(OidcEvent.UserSignedOut, this.addUserSignedOut);
-    this.registerEvent(
-      OidcEvent.UserSessionChanged,
-      this.addUserSessionChanged,
+    this.registerEvent(OidcEvent.UserLoaded, () =>
+      this.addUserLoaded(this.store),
+    );
+    this.registerEvent(OidcEvent.UserUnloaded, () =>
+      this.addUserUnLoaded(this.store),
+    );
+    this.registerEvent(OidcEvent.UserSignedOut, () =>
+      this.addUserSignedOut(this.store),
+    );
+    this.registerEvent(OidcEvent.UserSessionChanged, () =>
+      this.addUserSessionChanged(this.store),
     );
   }
 }

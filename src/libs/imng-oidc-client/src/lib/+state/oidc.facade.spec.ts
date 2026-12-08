@@ -179,7 +179,7 @@ describe('OidcFacade', () => {
         () => new Promise<void>((resolve) => resolve()),
       );
       service.OidcUserManager.removeUser = removeUserMock as never;
-      facade.addUserLoaded(oidcUser as any);
+      facade.addUserLoaded(store, oidcUser as any);
       const getResult = await readFirst(facade.identity$);
       expect(getResult).toBeUndefined();
       expect(await readFirst(facade.waitForAuthenticationLoaded())).toBe(true);
@@ -187,7 +187,7 @@ describe('OidcFacade', () => {
         'profile',
       );
 
-      facade.addUserSignedOut();
+      facade.addUserSignedOut(store);
       const removeResult = await readFirst(facade.identity$);
       expect(removeResult).toBeUndefined();
       expect(removeUserMock).toHaveBeenCalledTimes(1);
@@ -205,7 +205,7 @@ describe('OidcFacade', () => {
       };
       store.dispatch(oidcActions.userFound(oidcUser as any));
 
-      facade.accessTokenExpired();
+      facade.accessTokenExpired(store);
       const result = await readFirst(facade.identity$);
       expect(result).toBeUndefined();
       expect(await readFirst(facade.expired$)).toBe(true);
@@ -222,7 +222,7 @@ describe('OidcFacade', () => {
       };
       store.dispatch(oidcActions.userFound(oidcUser as any));
 
-      facade.accessTokenExpiring();
+      facade.accessTokenExpiring(store);
       expect(await readFirst(facade.expiring$)).toBe(true);
     });
 
@@ -239,7 +239,7 @@ describe('OidcFacade', () => {
       const initialResult: any = await readFirst(facade.httpError$);
       expect(initialResult).toMatchSnapshot();
       expect(await readFirst(facade.hasErrors$)).toBe(true);
-      facade.clearErrors();
+      facade.clearErrors(store);
       const result: any = await readFirst(store);
       expect(result.errors).toBeFalsy();
       expect(await readFirst(facade.hasErrors$)).toBe(false);
@@ -249,12 +249,12 @@ describe('OidcFacade', () => {
       const exception = new Error(
         'this is an expected error during unit tests, do not be alarmed!',
       );
-      facade.addSilentRenewError(exception);
+      facade.addSilentRenewError(store, exception);
       const initialResult: any = await readFirst(facade.silentRenewError$);
       expect(initialResult).toMatchSnapshot();
       expect(await readFirst(facade.hasErrors$)).toBe(true);
       expect(await readFirst(facade.silentRenewError$)).toBe(exception);
-      facade.clearErrors();
+      facade.clearErrors(store);
       expect(await readFirst(facade.hasErrors$)).toBe(false);
       expect(await readFirst(facade.silentRenewError$)).toBeFalsy();
     });
@@ -282,7 +282,7 @@ describe('OidcFacade', () => {
       sessionStorage.setItem('unit_test', 'validation');
       (<any>facade).store = null;
       try {
-        facade.accessTokenExpired();
+        facade.accessTokenExpired(null as never);
       } catch (x: unknown) {
         expect((x as Error).message).toBe('Not implemented');
       }
