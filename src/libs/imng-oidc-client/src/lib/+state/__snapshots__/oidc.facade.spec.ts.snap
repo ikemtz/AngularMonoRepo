@@ -1,5 +1,7 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`OidcFacade used in NgModule should addUserLoaded and addUserSignedOut: profile 1`] = `undefined`;
+
 exports[`OidcFacade used in NgModule should getOidcUser and removeOidcUser: email 1`] = `undefined`;
 
 exports[`OidcFacade used in NgModule should getOidcUser and removeOidcUser: identity 1`] = `
