@@ -187,8 +187,8 @@ export class OidcFacade {
       this.addSilentRenewError(this.store, ...ev),
     );
 
-    this.registerEvent(OidcEvent.UserLoaded, () =>
-      this.addUserLoaded(this.store),
+    this.registerEvent(OidcEvent.UserLoaded, (...ev: unknown[]) =>
+      this.addUserLoaded(this.store, ...ev),
     );
     this.registerEvent(OidcEvent.UserSessionChanged, () =>
       this.addUserSessionChanged(this.store),
