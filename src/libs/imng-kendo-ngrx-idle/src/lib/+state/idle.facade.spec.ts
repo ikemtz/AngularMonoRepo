@@ -4,13 +4,14 @@ import { EffectsModule } from '@ngrx/effects';
 import { StoreModule, Store } from '@ngrx/store';
 import { readFirst } from 'imng-ngrx-utils/testing';
 
-import { idleFeature } from './idle.reducer';
+import { idleFeature } from './idle.feature';
 import { IdleFacade } from './idle.facade';
 import { IdleEffects } from './idle.effects';
 import { IDLE_CONFIG } from '../idle-config';
 import { oidcFeature, oidcActionTypes } from 'imng-oidc-client';
 import { sleep } from 'imng-ngrx-utils';
 import { Router } from '@angular/router';
+import { IdleLocalStorageEffects } from './idle.localstorage.effects';
 
 describe('IdleFacade', () => {
   let facade: IdleFacade;
@@ -21,7 +22,7 @@ describe('IdleFacade', () => {
       @NgModule({
         imports: [
           StoreModule.forFeature(idleFeature),
-          EffectsModule.forFeature([IdleEffects]),
+          EffectsModule.forFeature([IdleEffects, IdleLocalStorageEffects]),
           StoreModule.forFeature(oidcFeature),
         ],
         providers: [
