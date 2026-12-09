@@ -100,7 +100,6 @@ export const oidcFeature = createFeature({
       isExpiring: false,
     })),
     on(
-      oidcActions.onUserUnloaded,
       oidcActions.onUserSignedOut,
       oidcActions.signOutPopupError,
       oidcActions.signOutRedirectError,

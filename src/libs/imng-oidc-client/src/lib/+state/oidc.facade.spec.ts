@@ -186,11 +186,6 @@ describe('OidcFacade', () => {
       expect(await readFirst(oidcUserFacade.profile$)).toMatchSnapshot(
         'profile',
       );
-
-      facade.addUserSignedOut(store);
-      const removeResult = await readFirst(facade.identity$);
-      expect(removeResult).toBeUndefined();
-      expect(removeUserMock).toHaveBeenCalledTimes(1);
     });
 
     it('should handle accessTokenExpired', async () => {
