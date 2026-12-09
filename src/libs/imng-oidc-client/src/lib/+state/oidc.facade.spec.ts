@@ -172,7 +172,7 @@ describe('OidcFacade', () => {
         expiresAt: '2020-05-25T07:32:25.941Z',
         id_token:
           'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik16azRRa1l4TVRCRE4wRXpSVFZGTXpJNE4wUXdRelJETVVSRU5UZ3pOVVpCTnpWRFFqbEdPQSJ9.eyJlbWFpbCI6ImlrZW10ekBvdXRsb29rLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJpc3MiOiJodHRwczovL25yc3J4LWRlbW8uYXV0aDAuY29tLyIsInN1YiI6Imdvb2dsZS1vYXV0aDJ8MTExMzAyODgxMjE2NzkxNTQ2NjI2IiwiYXVkIjoiSDg2N1JEaUVLRDZXUHZxZUZGbnFVMm0yZzYwRjlGSDciLCJpYXQiOjE1OTAzODQ3NDMsImV4cCI6MTU5MDQyMDc0MywiYXRfaGFzaCI6InVFU1FxWU1UZXNwbFlZSWVBWl8wRFEiLCJub25jZSI6IjNkc3M0bmZPc2ZBbnNDREtJejE5bVY5dGhnd0h2NVJSIn0.pMe9aLarMI03ygDzEl-G96DH1gQTHB7tRO-3LiHh_WnHObVccmcUDpWXqt6N9FnRIokeBsfi-qerOOfJ06ep91C2w3A3FImcGS8FCBaC9C3MbEuEhqIac2hlKHXLvT8FwaFzxccXaFXMifdiujmsIX1IS3Ec2c8UrOBBbN1-bDXbElf4A9hGH7rY2YC0w774KQMO0-qkz7_x3GkJWuVAW3zPWSBnQ7wLj8Me2Css251TVNWZJKXo3EzxORXcmCYn4noboTW5Bc1M7hYQ4M3JWs5P4ycU_6W2VDoP1g49tZvcSUNLsT-Dn7Ge97Qvymg8gB0hUmigwLKHpZmfivw9gw',
-        userName: 'ikemtz@outlook.com',
+        userName: 'testuser@outlook.com',
         toStorageString: jest.fn(),
       };
       const removeUserMock = jest.fn(
@@ -181,7 +181,7 @@ describe('OidcFacade', () => {
       service.OidcUserManager.removeUser = removeUserMock as never;
       facade.addUserLoaded(store, oidcUser as any);
       const getResult = await readFirst(facade.identity$);
-      expect(getResult).toBeUndefined();
+      expect(getResult).toBe(oidcUser);
       expect(await readFirst(facade.waitForAuthenticationLoaded())).toBe(true);
       expect(await readFirst(oidcUserFacade.profile$)).toMatchSnapshot(
         'profile',

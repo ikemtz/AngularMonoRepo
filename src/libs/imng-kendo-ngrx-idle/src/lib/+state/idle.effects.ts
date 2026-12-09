@@ -7,12 +7,17 @@ import { Store } from '@ngrx/store';
 import { signOutRedirect, onSessionTimingOut } from './idle.actions';
 import { IDLE_CONFIG, IdleConfig } from '../idle-config';
 import { idleQuery } from './idle.selectors';
+import { oidcActionTypes } from 'imng-oidc-client';
 
 @Injectable({ providedIn: 'root' })
 export class IdleEffects {
   private readonly idleConfig = inject<IdleConfig>(IDLE_CONFIG);
   private readonly store = inject(Store);
   private readonly actions$ = inject(Actions);
+  private readonly ignoredActions = [
+    oidcActionTypes.onUserLoaded,
+    oidcActionTypes.onAccessTokenExpiring,
+  ];
 
   public signOutRedirect$ = createEffect(() => {
     return this.getLoggedInActionPipe().pipe(
@@ -30,6 +35,7 @@ export class IdleEffects {
 
   public getLoggedInActionPipe(): Observable<boolean> {
     return this.actions$.pipe(
+      filter((action) => !this.ignoredActions.includes(action.type)),
       switchMap(() =>
         this.store
           .select(idleQuery.selectLoggedInAndIsNotTimingOut)
