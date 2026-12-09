@@ -45,7 +45,6 @@ export const onUserLoaded = createPayloadAction<IOidcUser>(
 export const onUserLoadError = createPayloadAction<Error>(
   '[Oidc] user load error',
 );
-export const onUserUnloaded = createAction('[Oidc] on user unloaded');
 export const onUserSignedOut = createAction('[Oidc] on user signed out');
 export const onSilentRenewError = createPayloadAction<Error>(
   '[Oidc] on silent renew error',

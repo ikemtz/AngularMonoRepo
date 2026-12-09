@@ -71,10 +71,6 @@ export class OidcFacade {
   );
 
   // default bindings to events
-  public addUserUnLoaded(store: Store): void {
-    store ??= this.store;
-    store.dispatch(oidcActions.onUserUnloaded());
-  }
 
   public accessTokenExpired(store: Store): void {
     store ??= this.store;
@@ -104,13 +100,6 @@ export class OidcFacade {
   public addUserLoaded(store: Store, ...ev: unknown[]): void {
     store ??= this.store;
     store.dispatch(oidcActions.onUserLoaded(ev[0] as IOidcUser));
-  }
-
-  public addUserSignedOut(store: Store): void {
-    store ??= this.store;
-
-    this.oidcService?.removeOidcUser();
-    store.dispatch(oidcActions.onUserSignedOut());
   }
 
   public addUserSessionChanged(store: Store): void {
@@ -185,6 +174,9 @@ export class OidcFacade {
   }
 
   private registerDefaultEvents(): void {
+    // When registering events, be sure to not handle
+    // the UserUnloaded, UserSignedOut
+    // This library should trigger these eventscd , not respond to them
     this.registerEvent(OidcEvent.AccessTokenExpired, () =>
       this.accessTokenExpired(this.store),
     );
@@ -197,12 +189,6 @@ export class OidcFacade {
 
     this.registerEvent(OidcEvent.UserLoaded, () =>
       this.addUserLoaded(this.store),
-    );
-    this.registerEvent(OidcEvent.UserUnloaded, () =>
-      this.addUserUnLoaded(this.store),
-    );
-    this.registerEvent(OidcEvent.UserSignedOut, () =>
-      this.addUserSignedOut(this.store),
     );
     this.registerEvent(OidcEvent.UserSessionChanged, () =>
       this.addUserSessionChanged(this.store),
