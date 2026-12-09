@@ -1,9 +1,0 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
-
-exports[`Idle Selectors should select the feature state 1`] = `
-{
-  "getIsTimingOut": [Function],
-  "getTimeoutSpanInMs": [Function],
-  "selectLoggedInAndIsNotTimingOut": [Function],
-}
-`;
