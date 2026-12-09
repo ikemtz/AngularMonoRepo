@@ -5,6 +5,7 @@ import { tap, filter, switchMap, map } from 'rxjs/operators';
 import { KENDO_DIALOG } from '@progress/kendo-angular-dialog';
 import { AsyncPipe } from '@angular/common';
 import { KENDO_BUTTON } from '@progress/kendo-angular-buttons';
+import { Subscribable, Subscriptions } from 'imng-ngrx-utils';
 
 @Component({
   selector: 'imng-idle-warning',
@@ -32,19 +33,22 @@ import { KENDO_BUTTON } from '@progress/kendo-angular-buttons';
     `,
   ],
 })
-export class IMNG_KENDO_IDLE_WARNING implements OnInit, OnDestroy {
-  readonly idleFacade = inject(IdleFacade);
-
+export class IMNG_KENDO_IDLE_WARNING
+  implements OnInit, OnDestroy, Subscribable
+{
+  private readonly idleFacade = inject(IdleFacade);
+  public readonly allSubscriptions = new Subscriptions();
   public readonly isSessionTimingOut$ = new BehaviorSubject<boolean>(false);
   public secondsRemaining$?: Observable<number>;
-  private timeoutSub?: Subscription;
 
   public ngOnInit(): void {
     let timeOutSpan = 0;
     const msInSec = 1000;
-    this.timeoutSub = this.idleFacade.isTimingOut$
-      .pipe(tap((value) => this.isSessionTimingOut$.next(value)))
-      .subscribe();
+    this.allSubscriptions.push(
+      this.idleFacade.isTimingOut$
+        .pipe(tap((value) => this.isSessionTimingOut$.next(value)))
+        .subscribe(),
+    );
     this.secondsRemaining$ = this.idleFacade.timeOutSpanInMs$.pipe(
       filter((t) => (t ?? 0) > 0),
       tap((t) => (timeOutSpan = t as number)),
@@ -55,7 +59,7 @@ export class IMNG_KENDO_IDLE_WARNING implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
-    this.timeoutSub?.unsubscribe();
+    this.allSubscriptions.unsubscribeAll();
   }
 
   public close(): void {
