@@ -18,7 +18,9 @@ export const onSessionChanged = createAction('[Oidc] session changed');
 export const onAccessTokenExpired = createAction(
   '[Oidc] on access token expired',
 );
-export const onAccessTokenExpiring = createAction('[Oidc] user expiring');
+export const onAccessTokenExpiring = createAction(
+  '[Oidc] access token expiring',
+);
 export const onUserLoading = createAction('[Oidc] user loading');
 export const userDoneLoading = createAction('[Oidc] user done loading');
 export const userDoneLoadingError = createPayloadAction<Error>(
