@@ -51,7 +51,6 @@ export const oidcFeature = createFeature({
     on(oidcActions.onUserLoading, (state): OidcState => ({
       ...state,
       isLoading: true,
-      isLoggedIn: false,
     })),
     on(oidcActions.removeOidcUser, (state): OidcState => ({
       ...state,
@@ -94,10 +93,11 @@ export const oidcFeature = createFeature({
       isExpiring: false,
       isExpired: true,
     })),
-    on(oidcActions.onUserLoaded, (state): OidcState => ({
+    on(oidcActions.onUserLoaded, (state, { payload }): OidcState => ({
       ...state,
       isLoading: false,
       isExpiring: false,
+      identity: payload,
     })),
     on(
       oidcActions.onUserSignedOut,
