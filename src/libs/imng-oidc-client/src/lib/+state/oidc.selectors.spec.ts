@@ -1,5 +1,5 @@
 import { oidcSelectors } from './oidc.selectors';
-import { OIDC_FEATURE_KEY } from './oidc.reducer';
+import { OIDC_FEATURE_KEY } from './oidc.feature';
 
 describe('OIDC Selectors', () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

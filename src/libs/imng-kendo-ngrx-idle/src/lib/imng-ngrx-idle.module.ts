@@ -17,6 +17,7 @@ import { IMNG_KENDO_IDLE_WARNING } from './idle-warning/idle-warning.component';
     EffectsModule.forFeature([IdleEffects, IdleLocalStorageEffects]),
   ],
   providers: [IdleFacade],
+  exports: [IMNG_KENDO_IDLE_WARNING],
 })
 export class ImngNgrxIdleModule {
   static forRoot(

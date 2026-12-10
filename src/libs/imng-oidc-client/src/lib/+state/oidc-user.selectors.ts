@@ -1,7 +1,7 @@
 import { createSelector } from '@ngrx/store';
 import { OidcUserProfile } from '../models/oidc-user-profile';
 import { oidcSelectors } from './oidc.selectors';
-import { oidcFeature } from './oidc.reducer';
+import { oidcFeature } from './oidc.feature';
 import { IOidcUser } from '../models/oidc-user';
 
 const selectProfile = createSelector(
@@ -13,7 +13,6 @@ const selectScopes = createSelector(
   oidcSelectors.selectIdentity,
   (identity?: IOidcUser) => identity?.scope?.split(' ') || identity?.scopes,
 );
-const getPermissions = oidcFeature.selectPermissions;
 
 const selectEmail = createSelector(selectProfile, (profile) => profile?.email);
 
@@ -27,5 +26,4 @@ export const oidcUserSelectors = {
   getProfile: selectProfile,
   getEmail: selectEmail,
   getProfilePicture: selectProfilePicture,
-  getPermissions,
 };
