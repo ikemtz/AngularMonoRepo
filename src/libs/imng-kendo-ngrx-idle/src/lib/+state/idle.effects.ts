@@ -44,6 +44,10 @@ export class IdleEffects {
   public signOutRedirect$ = createEffect(() => {
     return this.getLoggedInActionPipe().pipe(
       switchMap(() => timer(this.idleConfig.autoLogoutInMs)),
+      filter(
+        () =>
+          localStorage.getItem(IDLE_LOCALSTORAGE_KEY) !== SessionStatus.valid,
+      ),
       tap(() =>
         localStorage.setItem(IDLE_LOCALSTORAGE_KEY, SessionStatus.unknown),
       ),

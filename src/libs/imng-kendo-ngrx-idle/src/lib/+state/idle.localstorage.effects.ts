@@ -10,9 +10,10 @@ import {
 import { IDLE_CONFIG, IdleConfig } from '../idle-config';
 import { oidcActionTypes } from 'imng-oidc-client';
 
-const IdleIgnoredActions = new Set<string>([
+const IdleLocalStorageIgnoredActions = new Set<string>([
   oidcActionTypes.onUserLoaded.type,
   oidcActionTypes.onAccessTokenExpiring.type,
+  oidcActionTypes.removeOidcUser.type,
   onSessionTimingOut.type,
   invalidSessionStatus.type,
 ]);
@@ -40,7 +41,9 @@ export class IdleLocalStorageEffects {
         filter((event) => event.newValue === SessionStatus.expiring),
         switchMap(() =>
           this.actions$.pipe(
-            filter((action) => !IdleIgnoredActions.has(action.type)),
+            filter(
+              (action) => !IdleLocalStorageIgnoredActions.has(action.type),
+            ),
           ),
         ),
         tap(() =>
