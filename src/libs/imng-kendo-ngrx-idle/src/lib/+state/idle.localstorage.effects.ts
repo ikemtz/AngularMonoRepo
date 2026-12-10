@@ -44,7 +44,7 @@ export class IdleLocalStorageEffects {
         filter((event) => event.newValue === SessionStatus.expiring),
         switchMap(() =>
           this.actions$.pipe(
-            filter((action) => IdleIgnoredActions.includes(action.type)),
+            filter((action) => !IdleIgnoredActions.includes(action.type)),
           ),
         ),
         tap(() =>
