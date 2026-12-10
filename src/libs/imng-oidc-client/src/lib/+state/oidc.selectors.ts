@@ -1,5 +1,5 @@
 import { createSelector } from '@ngrx/store';
-import { ErrorState, oidcFeature } from './oidc.reducer';
+import { ErrorState, oidcFeature } from './oidc.feature';
 import { IOidcUser } from '../models/oidc-user';
 // State Selectors
 

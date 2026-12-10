@@ -3,7 +3,7 @@ import {
   HTTP_INTERCEPTORS,
   provideHttpClient,
   withInterceptorsFromDi,
-  withXhr
+  withXhr,
 } from '@angular/common/http';
 import { NgModule, ModuleWithProviders, DOCUMENT } from '@angular/core';
 import { EffectsModule } from '@ngrx/effects';
@@ -11,7 +11,7 @@ import { StoreModule, Store } from '@ngrx/store';
 import { OidcUserFacade } from './+state/oidc-user.facade';
 import { OidcEffects } from './+state/oidc.effects';
 import { OidcFacade } from './+state/oidc.facade';
-import { oidcFeature } from './+state/oidc.reducer';
+import { oidcFeature } from './+state/oidc.feature';
 import { IMNG_ACCESS_DENIED } from './components/access-denied.component';
 import { IMNG_LOGOUT_SUCCESS } from './components/logout-success.component';
 import { ImngOidcClientRoutingModule } from './img-oidc-client-routing.module';
