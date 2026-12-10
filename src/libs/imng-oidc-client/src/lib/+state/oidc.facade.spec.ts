@@ -6,7 +6,7 @@ import { StoreModule, Store } from '@ngrx/store';
 import { readFirst } from 'imng-ngrx-utils/testing';
 
 import { OidcEffects } from './oidc.effects';
-import { oidcFeature } from './oidc.reducer';
+import { oidcFeature } from './oidc.feature';
 import * as oidcActions from './oidc.actions';
 import { OidcService } from '../services/oidc.service';
 import { OidcFacade } from './oidc.facade';

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { oidcUserSelectors } from './oidc-user.selectors';
 import { OidcUserProfile } from '../models/oidc-user-profile';
 import { map } from 'rxjs/operators';
+import { oidcFeature } from './oidc.feature';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +25,10 @@ export class OidcUserFacade {
     oidcUserSelectors.getProfilePicture,
   );
   permissions$: Observable<string[] | undefined> = this.store.select(
-    oidcUserSelectors.getPermissions,
+    oidcFeature.selectPermissions,
+  );
+  roles$: Observable<string[] | undefined> = this.store.select(
+    oidcFeature.selectRoles,
   );
 
   public hasPermissions(

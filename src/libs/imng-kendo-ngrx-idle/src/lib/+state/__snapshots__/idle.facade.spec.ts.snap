@@ -19,6 +19,7 @@ exports[`IdleFacade used in NgModule should signout 1`] = `
     "isLoading": true,
     "isLoggedIn": false,
     "permissions": undefined,
+    "roles": undefined,
     "userMetadata": null,
   },
 }
