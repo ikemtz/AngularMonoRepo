@@ -13,29 +13,29 @@ import { IDLE_CONFIG, IdleConfig } from '../idle-config';
 import { oidcActionTypes } from 'imng-oidc-client';
 import { idleFeature } from './idle.feature';
 
-export enum sessionStatus {
+export enum SessionStatus {
   unknown = 'unknown',
   valid = 'valid',
   expiring = 'expiring',
 }
 
 export const IDLE_LOCALSTORAGE_KEY = 'imng-idle';
+export const IdleIgnoredActions: string[] = [
+  oidcActionTypes.onUserLoaded.type,
+  oidcActionTypes.onAccessTokenExpiring.type,
+];
 @Injectable({ providedIn: 'root' })
 export class IdleEffects {
   private readonly idleConfig = inject<IdleConfig>(IDLE_CONFIG);
   private readonly store = inject(Store);
   private readonly actions$ = inject(Actions);
-  private readonly ignoredActions: string[] = [
-    oidcActionTypes.onUserLoaded.type,
-    oidcActionTypes.onAccessTokenExpiring.type,
-  ];
 
   public broadcastSessionExtension$ = createEffect(
     () =>
       this.actions$.pipe(
         ofType(onSessionExtended),
         tap(() =>
-          localStorage.setItem(IDLE_LOCALSTORAGE_KEY, sessionStatus.valid),
+          localStorage.setItem(IDLE_LOCALSTORAGE_KEY, SessionStatus.valid),
         ),
       ),
     { dispatch: false },
@@ -45,7 +45,7 @@ export class IdleEffects {
     return this.getLoggedInActionPipe().pipe(
       switchMap(() => timer(this.idleConfig.autoLogoutInMs)),
       tap(() =>
-        localStorage.setItem(IDLE_LOCALSTORAGE_KEY, sessionStatus.unknown),
+        localStorage.setItem(IDLE_LOCALSTORAGE_KEY, SessionStatus.unknown),
       ),
       map(() => signOutRedirect()),
     );
@@ -55,7 +55,7 @@ export class IdleEffects {
     return this.getLoggedInActionPipe().pipe(
       switchMap(() => timer(this.idleConfig.timeoutWarningInMs)),
       tap(() =>
-        localStorage.setItem(IDLE_LOCALSTORAGE_KEY, sessionStatus.expiring),
+        localStorage.setItem(IDLE_LOCALSTORAGE_KEY, SessionStatus.expiring),
       ),
       map(() => onSessionTimingOut(this.idleConfig)),
     );
@@ -63,7 +63,7 @@ export class IdleEffects {
 
   public getLoggedInActionPipe(): Observable<boolean> {
     return this.actions$.pipe(
-      filter((action) => !this.ignoredActions.includes(action.type)),
+      filter((action) => !IdleIgnoredActions.includes(action.type)),
       switchMap(() =>
         this.store
           .select(idleFeature.selectLoggedInAndIsNotTimingOut)

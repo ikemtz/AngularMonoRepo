@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { IdleFacade } from '../+state/idle.facade';
-import { BehaviorSubject, Subscription, interval, Observable } from 'rxjs';
+import { BehaviorSubject, interval, Observable } from 'rxjs';
 import { tap, filter, switchMap, map } from 'rxjs/operators';
 import { KENDO_DIALOG } from '@progress/kendo-angular-dialog';
 import { AsyncPipe } from '@angular/common';
