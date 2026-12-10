@@ -25,6 +25,7 @@ export const idleFeature = createFeature({
     })),
     on(
       idleActions.onSessionExtended,
+      idleActions.onSessionExtendedRemotely,
       idleActions.signOutRedirect,
       (state): IdleState => ({
         ...state,
