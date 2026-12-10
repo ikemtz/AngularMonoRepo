@@ -1,25 +1,21 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect } from '@ngrx/effects';
-import {
-  filter,
-  fromEvent,
-  map,
-  Observable,
-  share,
-  switchMap,
-  tap,
-} from 'rxjs';
-import {
-  IDLE_LOCALSTORAGE_KEY,
-  IdleIgnoredActions,
-  SessionStatus,
-} from './idle.effects';
+import { filter, fromEvent, map, Observable, switchMap, tap } from 'rxjs';
+import { IDLE_LOCALSTORAGE_KEY, SessionStatus } from './idle.effects';
 import {
   invalidSessionStatus,
   onSessionExtendedRemotely,
   onSessionTimingOut,
 } from './idle.actions';
 import { IDLE_CONFIG, IdleConfig } from '../idle-config';
+import { oidcActionTypes } from 'imng-oidc-client';
+
+const IdleIgnoredActions = new Set<string>([
+  oidcActionTypes.onUserLoaded.type,
+  oidcActionTypes.onAccessTokenExpiring.type,
+  onSessionTimingOut.type,
+  invalidSessionStatus.type,
+]);
 
 @Injectable({ providedIn: 'root' })
 export class IdleLocalStorageEffects {
@@ -44,7 +40,7 @@ export class IdleLocalStorageEffects {
         filter((event) => event.newValue === SessionStatus.expiring),
         switchMap(() =>
           this.actions$.pipe(
-            filter((action) => !IdleIgnoredActions.includes(action.type)),
+            filter((action) => !IdleIgnoredActions.has(action.type)),
           ),
         ),
         tap(() =>
@@ -61,7 +57,6 @@ export class IdleLocalStorageEffects {
           event.storageArea === localStorage &&
           event.key === IDLE_LOCALSTORAGE_KEY,
       ),
-      share(),
     );
   }
 }

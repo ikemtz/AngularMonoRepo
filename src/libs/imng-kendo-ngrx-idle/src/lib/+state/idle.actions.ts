@@ -11,5 +11,5 @@ export const onSessionTimingOut = createPayloadAction<IdleConfig>(
 );
 export const signOutRedirect = createAction('[Oidc] sign out redirect');
 export const invalidSessionStatus = createAction(
-  '[oidc] invalid session status',
+  '[Idle] invalid session status',
 );
