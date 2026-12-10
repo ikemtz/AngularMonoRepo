@@ -10,6 +10,7 @@ export interface OidcState {
   audiences: string[] | undefined;
   userMetadata: unknown | undefined; //NOSONAR
   permissions: string[] | undefined;
+  roles: string[] | undefined;
   isLoading: boolean;
   isLoggedIn: boolean;
   isExpiring: boolean;
@@ -26,6 +27,7 @@ export interface ErrorState {
 export const initialState: OidcState = {
   audiences: [],
   permissions: [],
+  roles: [],
   isLoading: true,
   isLoggedIn: false,
   isExpiring: false,
@@ -54,6 +56,7 @@ export const oidcFeature = createFeature({
     })),
     on(oidcActions.removeOidcUser, (state): OidcState => ({
       ...state,
+      ...parseTokenData(),
       isLoading: true,
       isLoggedIn: false,
       identity: undefined,
@@ -93,18 +96,13 @@ export const oidcFeature = createFeature({
       isExpiring: false,
       isExpired: true,
     })),
-    on(oidcActions.onUserLoaded, (state, { payload }): OidcState => ({
-      ...state,
-      isLoading: false,
-      isExpiring: false,
-      identity: payload,
-    })),
     on(
       oidcActions.onUserSignedOut,
       oidcActions.signOutPopupError,
       oidcActions.signOutRedirectError,
       (state): OidcState => ({
         ...state,
+        ...parseTokenData(),
         isLoggedIn: false,
         identity: undefined,
         isExpired: true,
@@ -117,9 +115,11 @@ export const oidcFeature = createFeature({
       oidcActions.signOutPopup,
       (state): OidcState => ({
         ...state,
+        ...parseTokenData(),
         identity: undefined,
         userMetadata: null,
         isLoggedIn: false,
+        isExpiring: false,
       }),
     ),
     on(
@@ -127,13 +127,14 @@ export const oidcFeature = createFeature({
       oidcActions.onSignInPopup,
       oidcActions.onSignInRedirect,
       oidcActions.onSignInSilent,
+      oidcActions.onUserLoaded,
       (state, { payload }): OidcState => ({
         ...state,
+        ...parseTokenData(payload.access_token),
         identity: payload,
         isLoggedIn: true,
-        audiences: jwtDecoder<{ aud?: [] }>(payload.access_token)?.aud,
-        permissions: jwtDecoder<{ permissions?: [] }>(payload.access_token)
-          ?.permissions,
+        isExpired: false,
+        isExpiring: false,
       }),
     ),
     on(oidcActions.userExpired, (state): OidcState => ({
@@ -163,3 +164,21 @@ export const oidcFeature = createFeature({
     ),
   ),
 });
+
+export function parseTokenData(access_token?: string): {
+  audiences?: [];
+  permissions?: [];
+  roles?: [];
+} {
+  const decodedValues = jwtDecoder<{
+    audiences?: [];
+    permissions?: [];
+    roles?: [];
+    role?: [];
+  }>(access_token);
+  return {
+    audiences: decodedValues?.audiences,
+    permissions: decodedValues?.permissions,
+    roles: decodedValues?.roles ?? decodedValues?.role,
+  };
+}

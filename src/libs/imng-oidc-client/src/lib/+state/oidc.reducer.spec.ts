@@ -1,7 +1,7 @@
 import * as oidcActions from './oidc.actions';
-import { initialState, oidcFeature } from './oidc.reducer';
+import { initialState, oidcFeature } from './oidc.feature';
 
-describe('Employees Reducer', () => {
+describe('OIDC feature', () => {
   describe('valid Oidc actions', () => {
     it('getOidcUser', () => {
       const action = oidcActions.getOidcUser();
