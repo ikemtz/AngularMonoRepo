@@ -20,10 +20,10 @@ export enum SessionStatus {
 }
 
 export const IDLE_LOCALSTORAGE_KEY = 'imng-idle';
-export const IdleIgnoredActions: string[] = [
+const IdleIgnoredActions = new Set<string>([
   oidcActionTypes.onUserLoaded.type,
   oidcActionTypes.onAccessTokenExpiring.type,
-];
+]);
 @Injectable({ providedIn: 'root' })
 export class IdleEffects {
   private readonly idleConfig = inject<IdleConfig>(IDLE_CONFIG);
@@ -63,7 +63,7 @@ export class IdleEffects {
 
   public getLoggedInActionPipe(): Observable<boolean> {
     return this.actions$.pipe(
-      filter((action) => !IdleIgnoredActions.includes(action.type)),
+      filter((action) => !IdleIgnoredActions.has(action.type)),
       switchMap(() =>
         this.store
           .select(idleFeature.selectLoggedInAndIsNotTimingOut)
