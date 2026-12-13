@@ -99,7 +99,7 @@
     },
     "private": false,
     "devDependencies": {
-        "@angular-devkit/build-angular": "22.1.9",
+        "@angular-devkit/build-angular": "22.3.0",
         "@angular-devkit/core": "22.1.9",
         "@angular-devkit/schematics": "22.1.9",
         "@angular-eslint/eslint-plugin": "22.6.0",
@@ -141,7 +141,7 @@
         "imng-kendo-schematics": "^21.52.3",
         "jest": "30.3.0",
         "jest-environment-jsdom": "^30.2.0",
-        "jest-junit": "^16.0.0",
+        "jest-junit": "^17.0.0",
         "jest-preset-angular": "17.0.0",
         "jest-util": "^30.2.0",
         "jsonc-eslint-parser": "^2.1.0",
