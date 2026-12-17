@@ -8,9 +8,9 @@ describe('Subscription', () => {
     const data = new Subscriptions();
     data.push(sub1, sub2);
     data.push(...[sub2]);
-    expect(data.length).toBe(3);
+    expect(data).toHaveLength(3);
     data.unsubscribeAll();
-    expect(data.length).toBe(0);
+    expect(data).toHaveLength(0);
     expect(sub1.closed).toBe(true);
     expect(sub2.closed).toBe(true);
   });
