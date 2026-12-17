@@ -5,14 +5,7 @@ import { GridComponent, KENDO_GRID } from '@progress/kendo-angular-grid';
 import { KENDO_SVGICON } from '@progress/kendo-angular-icons';
 import { KENDO_MENU } from '@progress/kendo-angular-menu';
 import { IMNG_KENDO_GRID_ODATA_HEADER } from 'imng-kendo-grid-odata';
-import {
-  createDataDeleteMockFacade,
-  createDataEntryMockFacade,
-} from 'imng-kendo-data-entry/testing';
-import {
-  createODataGridMockFacade,
-  getKendoGridODataHeaderOverride,
-} from 'imng-kendo-grid-odata/testing';
+import { getKendoGridODataHeaderOverride } from 'imng-kendo-grid-odata/testing';
 import { provideOidcMockFacade } from 'imng-oidc-client/testing';
 import { ModalStates } from 'imng-kendo-data-entry';
 
@@ -30,24 +23,22 @@ import {
 } from 'imng-kendo-testing-stubs';
 import { CustomerAddComponent } from '../customers-crud/add.component';
 import { CustomerEditComponent } from '../customers-crud/edit.component';
+import { createMockFacade } from 'imng-ngrx-utils/testing';
 
 describe('CustomerListComponent', () => {
   let component: CustomerListComponent;
   let fixture: ComponentFixture<CustomerListComponent>;
-  let listFacade: CustomerListFacade;
-  let crudFacade: CustomerCrudFacade;
+  const listFacade = createMockFacade<CustomerListFacade>();
+  const crudFacade = createMockFacade<CustomerCrudFacade>();
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [CustomerListComponent],
       providers: [
-        { provide: CustomerListFacade, useValue: createODataGridMockFacade() },
+        { provide: CustomerListFacade, useValue: listFacade },
         {
           provide: CustomerCrudFacade,
-          useValue: {
-            ...createDataEntryMockFacade(),
-            ...createDataDeleteMockFacade(),
-          },
+          useValue: crudFacade,
         },
         provideOidcMockFacade(),
       ],
@@ -81,8 +72,6 @@ describe('CustomerListComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(CustomerListComponent);
     component = fixture.componentInstance;
-    listFacade = component.facade;
-    crudFacade = component.crudFacade;
     fixture.detectChanges();
   });
 

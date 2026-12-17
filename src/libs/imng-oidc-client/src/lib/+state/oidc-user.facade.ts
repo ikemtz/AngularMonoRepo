@@ -3,7 +3,6 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { oidcUserSelectors } from './oidc-user.selectors';
 import { OidcUserProfile } from '../models/oidc-user-profile';
-import { map } from 'rxjs/operators';
 import { oidcFeature } from './oidc.feature';
 
 @Injectable({
@@ -31,17 +30,24 @@ export class OidcUserFacade {
     oidcFeature.selectRoles,
   );
 
-  public hasPermissions(
+  public hasAnyPermissions(
     requiredPermissions: Array<string>,
   ): Observable<boolean> {
-    return this.permissions$.pipe(
-      map(
-        (t) =>
-          -1 <
-          requiredPermissions.findIndex(
-            (f) => -1 < (t?.findIndex((i) => i === f) ?? -1),
-          ),
-      ),
+    return this.store.select(
+      oidcFeature.hasAnyPermissions(requiredPermissions),
     );
+  }
+  public hasAllPermissions(
+    requiredPermissions: Array<string>,
+  ): Observable<boolean> {
+    return this.store.select(
+      oidcFeature.hasAllPermissions(requiredPermissions),
+    );
+  }
+  public hasAnyRoles(requiredRoles: Array<string>): Observable<boolean> {
+    return this.store.select(oidcFeature.hasAnyRoles(requiredRoles));
+  }
+  public hasAllRoles(requiredRoles: Array<string>): Observable<boolean> {
+    return this.store.select(oidcFeature.hasAllRoles(requiredRoles));
   }
 }
