@@ -11,43 +11,69 @@ import { oidcFeature } from './oidc.feature';
 export class OidcUserFacade {
   private readonly store = inject(Store);
 
+  /** Emits the authenticated user’s OIDC profile. */
   profile$: Observable<OidcUserProfile> = this.store.select(
     oidcUserSelectors.getProfile,
   );
+
+  /** Emits the scopes associated with the authenticated identity. */
   scopes$: Observable<string[] | undefined> = this.store.select(
     oidcUserSelectors.getScopes,
   );
+
+  /** Emits the email address from the authenticated user’s profile. */
   email$: Observable<string | undefined> = this.store.select(
     oidcUserSelectors.getEmail,
   );
+
+  /** Emits the profile picture URL from the authenticated user’s profile. */
   profilePicture$: Observable<string | undefined> = this.store.select(
     oidcUserSelectors.getProfilePicture,
   );
+
+  /** Emits the permissions decoded from the access token. */
   permissions$: Observable<string[] | undefined> = this.store.select(
     oidcFeature.selectPermissions,
   );
+
+  /** Emits the roles decoded from the access token. */
   roles$: Observable<string[] | undefined> = this.store.select(
     oidcFeature.selectRoles,
   );
 
-  public hasAnyPermissions(
-    requiredPermissions: Array<string>,
-  ): Observable<boolean> {
-    return this.store.select(
-      oidcFeature.hasAnyPermissions(requiredPermissions),
-    );
+  /**
+   * Checks whether the authenticated user has any of the supplied permissions.
+   * @param permissions Permissions to match against.
+   * @returns An observable that emits `true` when at least one permission matches.
+   */
+  public hasAnyPermission(...permissions: string[]): Observable<boolean> {
+    return this.store.select(oidcFeature.hasAnyPermission(...permissions));
   }
-  public hasAllPermissions(
-    requiredPermissions: Array<string>,
-  ): Observable<boolean> {
-    return this.store.select(
-      oidcFeature.hasAllPermissions(requiredPermissions),
-    );
+
+  /**
+   * Checks whether the authenticated user has all of the supplied permissions.
+   * @param permissions Permissions that must all match.
+   * @returns An observable that emits `true` when every permission matches.
+   */
+  public hasAllPermissions(...permissions: string[]): Observable<boolean> {
+    return this.store.select(oidcFeature.hasAllPermissions(...permissions));
   }
-  public hasAnyRoles(requiredRoles: Array<string>): Observable<boolean> {
-    return this.store.select(oidcFeature.hasAnyRoles(requiredRoles));
+
+  /**
+   * Checks whether the authenticated user has any of the supplied roles.
+   * @param roles Roles to match against.
+   * @returns An observable that emits `true` when at least one role matches.
+   */
+  public hasAnyRole(...roles: string[]): Observable<boolean> {
+    return this.store.select(oidcFeature.hasAnyRole(...roles));
   }
-  public hasAllRoles(requiredRoles: Array<string>): Observable<boolean> {
-    return this.store.select(oidcFeature.hasAllRoles(requiredRoles));
+
+  /**
+   * Checks whether the authenticated user has all of the supplied roles.
+   * @param roles Roles that must all match.
+   * @returns An observable that emits `true` when every role matches.
+   */
+  public hasAllRoles(...roles: string[]): Observable<boolean> {
+    return this.store.select(oidcFeature.hasAllRoles(...roles));
   }
 }

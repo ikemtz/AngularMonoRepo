@@ -24,7 +24,9 @@ export abstract class PermissionsGuard {
     state: RouterStateSnapshot, //NOSONAR
   ): Observable<boolean> | boolean {
     return this.oidcFacade.waitForAuthenticationLoaded().pipe(
-      switchMap(() => this.oidcUserFacade.hasAnyPermissions(this.permissions)),
+      switchMap(() =>
+        this.oidcUserFacade.hasAnyPermission(...this.permissions),
+      ),
       tap((t) => {
         if (!t) {
           this.router.navigate(['oidc/access-denied'], {

@@ -21,7 +21,7 @@ describe('PermissionsGuard', () => {
         },
         {
           provide: OidcUserFacade,
-          useValue: { hasAnyPermissions: jest.fn(() => of(false)) },
+          useValue: { hasAnyPermission: jest.fn(() => of(false)) },
         },
         {
           provide: Router,

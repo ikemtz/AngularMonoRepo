@@ -104,6 +104,7 @@ describe('CustomerListComponent', () => {
   });
 
   test('it should handle EditItem', () => {
+    crudFacade.setCurrentEntity.mockReset();
     const item = createTestCustomer();
     component.editItem(item);
     expect(crudFacade.setCurrentEntity).toHaveBeenCalledTimes(1);
@@ -115,6 +116,7 @@ describe('CustomerListComponent', () => {
 
   test('it should handle DeleteItem', () => {
     const item = createTestCustomer();
+    crudFacade.setCurrentEntity.mockReset();
     component.deleteItem(item);
     expect(crudFacade.setCurrentEntity).toHaveBeenCalledTimes(1);
     expect(crudFacade.setCurrentEntity).toHaveBeenCalledWith(

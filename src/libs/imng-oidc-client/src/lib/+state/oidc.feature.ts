@@ -164,22 +164,22 @@ export const oidcFeature = createFeature({
     ),
   ),
   extraSelectors: (feature) => ({
-    hasAnyRoles: (filterRoles: string[]) =>
+    hasAnyRole: (...filterRoles: string[]) =>
       createSelector(feature.selectRoles, (roles): boolean =>
         filterRoles.some((filterRole) => roles?.includes(filterRole)),
       ),
-    hasAllRoles: (filterRoles: string[]) =>
+    hasAllRoles: (...filterRoles: string[]) =>
       createSelector(feature.selectRoles, (roles): boolean =>
         filterRoles.every((filterRole) => roles?.includes(filterRole)),
       ),
 
-    hasAnyPermissions: (filterPermissions: string[]) =>
+    hasAnyPermission: (...filterPermissions: string[]) =>
       createSelector(feature.selectPermissions, (permissions): boolean =>
         filterPermissions.some((filterPermission) =>
           permissions?.includes(filterPermission),
         ),
       ),
-    hasAllPermissions: (filterPermissions: string[]) =>
+    hasAllPermissions: (...filterPermissions: string[]) =>
       createSelector(feature.selectPermissions, (permissions): boolean =>
         filterPermissions.every((filterPermission) =>
           permissions?.includes(filterPermission),

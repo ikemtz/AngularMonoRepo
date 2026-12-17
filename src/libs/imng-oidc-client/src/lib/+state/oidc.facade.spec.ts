@@ -116,16 +116,16 @@ describe('OidcFacade', () => {
 
       expect(
         await readFirst(
-          oidcUserFacade.hasAnyPermissions(['requiredPermission']),
+          oidcUserFacade.hasAnyPermission(...['requiredPermission']),
         ),
       ).toBe(false);
 
       expect(
-        await readFirst(oidcUserFacade.hasAnyRoles(['admin', 'user'])),
+        await readFirst(oidcUserFacade.hasAnyRole(...['admin', 'user'])),
       ).toBe(true);
 
       expect(
-        await readFirst(oidcUserFacade.hasAllRoles(['admin', 'test'])),
+        await readFirst(oidcUserFacade.hasAllRoles(...['admin', 'test'])),
       ).toBe(false);
       expect(getUserMock).toHaveBeenCalledTimes(1);
     });
@@ -166,7 +166,7 @@ describe('OidcFacade', () => {
 
       expect(
         await readFirst(
-          oidcUserFacade.hasAnyPermissions(['requiredPermission']),
+          oidcUserFacade.hasAnyPermission(...['requiredPermission']),
         ),
       ).toBe(false);
       expect(getUserMock).toHaveBeenCalledTimes(1);
