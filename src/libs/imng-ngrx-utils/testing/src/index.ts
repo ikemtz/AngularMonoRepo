@@ -20,3 +20,5 @@ export function mockConsoleWarn() {
 export function mockConsoleGroup() {
   return jest.spyOn(console, 'group').mockImplementation();
 }
+
+export { createMockFacade } from './create-mock-facade';
