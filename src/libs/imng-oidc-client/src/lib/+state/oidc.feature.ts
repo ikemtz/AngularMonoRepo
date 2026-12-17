@@ -1,6 +1,6 @@
 import * as oidcActions from './oidc.actions';
 import { jwtDecoder } from '../util/jwt-decoder';
-import { on, createReducer, createFeature } from '@ngrx/store';
+import { on, createReducer, createFeature, createSelector } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IOidcUser } from '../models/oidc-user';
 
@@ -163,6 +163,29 @@ export const oidcFeature = createFeature({
       }),
     ),
   ),
+  extraSelectors: (feature) => ({
+    hasAnyRoles: (filterRoles: string[]) =>
+      createSelector(feature.selectRoles, (roles): boolean =>
+        filterRoles.some((filterRole) => roles?.includes(filterRole)),
+      ),
+    hasAllRoles: (filterRoles: string[]) =>
+      createSelector(feature.selectRoles, (roles): boolean =>
+        filterRoles.every((filterRole) => roles?.includes(filterRole)),
+      ),
+
+    hasAnyPermissions: (filterPermissions: string[]) =>
+      createSelector(feature.selectPermissions, (permissions): boolean =>
+        filterPermissions.some((filterPermission) =>
+          permissions?.includes(filterPermission),
+        ),
+      ),
+    hasAllPermissions: (filterPermissions: string[]) =>
+      createSelector(feature.selectPermissions, (permissions): boolean =>
+        filterPermissions.every((filterPermission) =>
+          permissions?.includes(filterPermission),
+        ),
+      ),
+  }),
 });
 
 export function parseTokenData(access_token?: string): {
